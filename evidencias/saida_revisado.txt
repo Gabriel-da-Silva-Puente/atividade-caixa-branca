@@ -1,0 +1,92 @@
+R01 - calcularAcrescimo PIX, 100, 1 parcela
+Esperado: 0
+Obtido: 0
+Situacao: PASSOU
+
+R02 - calcularAcrescimo CREDITO, 100, 3 parcelas
+Esperado: 8.00
+Obtido: 8.00
+Situacao: PASSOU
+
+R03 - calcularAcrescimo CREDITO, 100, 1 parcela
+Esperado: 3.00
+Obtido: 3.00
+Situacao: PASSOU
+
+R04 - calcularAcrescimo CREDITO, 100, 2 parcelas (limite)
+Esperado: 8.00
+Obtido: 8.00
+Situacao: PASSOU
+
+R08 - calcularAcrescimo 'pix' minusculo (normalizado)
+Esperado: 0
+Obtido: 0
+Situacao: PASSOU
+
+R10 - processar [50, 30], PIX
+Esperado: 80.00
+Obtido: 80.00
+Situacao: PASSOU
+
+R12 - processar [200], CREDITO, VIP, 3 parcelas
+Esperado: 194.40
+Obtido: 194.40
+Situacao: PASSOU
+
+R13 - processar [100], PIX, VIP (limite, sem desconto)
+Esperado: 100.00
+Obtido: 100.00
+Situacao: PASSOU
+
+R14 - processar [100.01], PIX, VIP (com desconto)
+Esperado: 90.01
+Obtido: 90.01
+Situacao: PASSOU
+
+R05 - calcularAcrescimo BOLETO (forma invalida)
+Esperado: IllegalArgumentException
+Obtido: IllegalArgumentException (forma de pagamento nao suportada: BOLETO)
+Situacao: PASSOU
+
+R06 - calcularAcrescimo pagamento null
+Esperado: IllegalArgumentException
+Obtido: IllegalArgumentException (pagamento obrigatorio)
+Situacao: PASSOU
+
+R07 - calcularAcrescimo parcelas = 0
+Esperado: IllegalArgumentException
+Obtido: IllegalArgumentException (parcelas deve ser >= 1)
+Situacao: PASSOU
+
+R09 - processar lista vazia
+Esperado: IllegalArgumentException
+Obtido: IllegalArgumentException (pedido sem itens)
+Situacao: PASSOU
+
+R11 - processar [50, -10] (preco negativo)
+Esperado: IllegalArgumentException
+Obtido: IllegalArgumentException (preco invalido: -10.0)
+Situacao: PASSOU
+
+R15 - processar precos null
+Esperado: IllegalArgumentException
+Obtido: IllegalArgumentException (pedido sem itens)
+Situacao: PASSOU
+
+R16 - processar pagamento null
+Esperado: IllegalArgumentException
+Obtido: IllegalArgumentException (pagamento obrigatorio)
+Situacao: PASSOU
+
+R18 - processar preco NaN
+Esperado: IllegalArgumentException
+Obtido: IllegalArgumentException (preco invalido: NaN)
+Situacao: PASSOU
+
+R17 - estado preservado apos chamada invalida
+Esperado: ultimoTotal continua 50.00
+(2a chamada rejeitada, como esperado)
+Obtido: 50.00
+Situacao: PASSOU
+
+===== FIM =====
