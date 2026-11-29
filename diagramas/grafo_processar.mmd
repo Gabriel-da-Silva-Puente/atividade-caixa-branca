@@ -1,0 +1,32 @@
+flowchart TD
+    E([Entrada]) --> N1
+    N1["1: subtotal = 0<br/>i = 0"]
+    N2{"2: i < precos.length ?"}
+    N3{"3: precos[i] >= 0 ?"}
+    N4["4: subtotal += precos[i]"]
+    N5["5: i++"]
+    N6{"6: vip && subtotal > 100 ?"}
+    N7["7: subtotal = subtotal * 0.90"]
+    N8["8: total = subtotal +<br/>calcularAcrescimo(...)"]
+    N9{"9: total >= 0 ?"}
+    N10["10: ultimoTotal = total<br/>aprovado = true"]
+    N11["11: return aprovado"]
+    N12["12: catch RuntimeException<br/>(bloco vazio)"]
+    N1 --> N2
+    N2 -->|"sim"| N3
+    N2 -->|"não (fim do laço)"| N6
+    N3 -->|"sim"| N4
+    N3 -->|"não"| N5
+    N4 --> N5
+    N5 --> N2
+    N6 -->|"sim"| N7
+    N6 -->|"não"| N8
+    N7 --> N8
+    N8 --> N9
+    N9 -->|"sim"| N10
+    N9 -->|"não"| N11
+    N10 --> N11
+    N2 -.->|"exceção: precos == null"| N12
+    N8 -.->|"exceção: pagamento == null"| N12
+    N12 --> N11
+    N11 --> S([Saída])

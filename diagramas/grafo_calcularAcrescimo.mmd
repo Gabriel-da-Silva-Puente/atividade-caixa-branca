@@ -1,0 +1,19 @@
+flowchart TD
+    E([Entrada]) --> N1
+    N1["1: acrescimo = 0<br/>switch(pagamento)"]
+    N2["2: case PIX<br/>acrescimo = 0; break"]
+    N3{"3: case CREDITO<br/>parcelas > 1 ?"}
+    N4["4: acrescimo = subtotal * 0.08"]
+    N5["5: acrescimo = subtotal * 0.03"]
+    N6["6: default<br/>acrescimo = 0"]
+    N7["7: return acrescimo"]
+    N1 -->|"PIX"| N2
+    N1 -->|"CREDITO"| N3
+    N1 -->|"outro"| N6
+    N2 --> N7
+    N3 -->|"sim"| N4
+    N3 -->|"não"| N5
+    N4 --> N7
+    N5 --> N7
+    N6 --> N7
+    N7 --> S([Saída])
