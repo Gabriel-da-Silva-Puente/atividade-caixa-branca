@@ -1,0 +1,73 @@
+===== TESTES DE calcularAcrescimo =====
+CT01 - PIX, 100, 1 parcela
+Esperado: 0.0
+Obtido: 0.0
+Situacao: PASSOU
+
+CT02 - CREDITO, 100, 3 parcelas
+Esperado: 8.0
+Obtido: 8.0
+Situacao: PASSOU
+
+CT03 - CREDITO, 100, 1 parcela
+Esperado: 3.0
+Obtido: 3.0
+Situacao: PASSOU
+
+CT04 - CREDITO, 100, 2 parcelas (limite)
+Esperado: 8.0
+Obtido: 8.0
+Situacao: PASSOU
+
+CT05 - BOLETO (forma invalida)
+Esperado: erro/excecao, pois BOLETO nao existe
+Obtido: 0.0 (nao lancou excecao)
+Situacao: FALHOU (o legado aceita forma invalida)
+
+===== TESTES DE processar =====
+CT07 - lista de precos vazia
+Esperado: false (pedido vazio nao deveria ser aprovado)
+Obtido: true | total: 0.0
+Situacao: FALHOU
+
+CT08 - precos 50 e 30, PIX
+Esperado: true, total 80.0
+Obtido: true | total: 80.0
+Situacao: PASSOU
+
+CT09 - precos 50 e -10 (negativo)
+Esperado: false (preco negativo e invalido)
+Obtido: true | total: 50.0
+Situacao: FALHOU
+
+CT10 - 200, CREDITO, VIP, 3 parcelas
+Esperado: true, total 194.4
+Obtido: true | total: 194.4
+Situacao: PASSOU
+
+CT11 - 100, PIX, VIP (limite, sem desconto)
+Esperado: total 100.0
+Obtido: total 100.0
+Situacao: PASSOU
+
+CT12 - 100.01, PIX, VIP (com desconto)
+Esperado: total 90.009
+Obtido: total 90.009
+Situacao: PASSOU
+
+CT13 - precos null
+Esperado: erro/excecao
+Obtido: false (sem erro, a excecao foi engolida)
+Situacao: FALHOU (o legado esconde o erro)
+
+CT14 - pagamento null
+Esperado: erro/excecao
+Obtido: false (sem erro, a excecao foi engolida)
+Situacao: FALHOU (o legado esconde o erro)
+
+CT15 - 1a chamada valida, 2a chamada com precos null
+Esperado: false na 2a chamada
+Obtido na 2a chamada: true
+Situacao: FALHOU (estado 'aprovado' vazou da 1a chamada)
+
+===== FIM =====

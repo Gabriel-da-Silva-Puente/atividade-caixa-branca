@@ -31,4 +31,5 @@ bin/
 
 ### Projeto ###
 out/
-evidencias/saida_original.txt
+.idea/
+*.iml
